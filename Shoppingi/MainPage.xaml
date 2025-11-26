@@ -1,18 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Shoppingi.MainPage">
+             x:Class="Shoppingi.MainPage"
+             BackgroundColor="DimGray"
+             >
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Entry x:Name="NazwaEntry" Placeholder="Nazwa"/>
-            <Entry x:Name="CenaEntry" Placeholder="Cena" Keyboard="Numeric"/>
+            <Entry WidthRequest="150" BackgroundColor="white" TextColor="Black" x:Name="NazwaEntry" Placeholder="Nazwa"/>
+            <Entry WidthRequest="150" BackgroundColor="White" x:Name="CenaEntry" Placeholder="Cena" Keyboard="Numeric"/>
 
             <Stepper x:Name="IloscStepper" Minimum="1" Maximum="99" Value="1"/>
             <Label Text="{Binding Source={x:Reference IloscStepper}, Path=Value}" />
 
-            <Button Text="Dodaj" Clicked="OnAddClicked"/>
+            <Button  WidthRequest="100" BackgroundColor="Blue" Text="Dodaj" Clicked="OnAddClicked"/>
 
             <CollectionView ItemsSource="{Binding Items}">
                 <CollectionView.ItemTemplate>
@@ -22,13 +24,13 @@
                             <Label Text="{Binding Price}" />
                             <Label Text="{Binding Quantity}" />
                             <Label Text="{Binding TotalPrice}" />
-                            <Button Text="Usuń" Clicked="OnRemoveClicked"/>
+                            <Button BackgroundColor="blue" Text="Usuń" Clicked="OnRemoveClicked"/>
                         </HorizontalStackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Label FontSize="30" Text="{Binding TotalSum, StringFormat='Suma: {0}'}"/>
+            <Label  FontAttributes="Bold" FontSize="30" Text="{Binding TotalSum, StringFormat='Suma: {0}'}"/>
 
         </VerticalStackLayout>
     </ScrollView>
